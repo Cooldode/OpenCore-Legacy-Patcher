@@ -49,6 +49,22 @@ class BuildOpenCore:
         self.config: dict = None
         self.constants: constants.Constants = global_constants
 
+        HIBERNATION_FIX_MODELS = [
+            "MacBookPro10,1", "MacBookPro10,2",
+            "MacBookAir5,1", "MacBookAir5,2",
+            "iMac13,1", "iMac13,2",
+            "MacBookPro11,1", "MacBookPro11,2", "MacBookPro11,3",
+            "MacBookAir6,1", "MacBookAir6,2",
+            "iMac14,1", "iMac14,2", "iMac14,3",
+            "MacPro3,1", "MacPro4,1", "MacPro5,1",
+            "MacBookPro12,1",
+    
+        ]
+        
+        if self.model in HIBERNATION_FIX_MODELS:
+            logging.info(f"- Enabling hibernation fix for {self.model}")
+            self.constants.disable_connectdrivers = True
+
         self._build_opencore()
 
 
